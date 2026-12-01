@@ -113,19 +113,31 @@ function normalizeAir(body, nowMs) {
 export async function searchLocations(query) {
   const q = query.trim()
   if (q.length < 2) return []
-  const params = new URLSearchParams({ name: q, count: '6', language: 'fa', format: 'json' })
+  const params = new URLSearchParams({ name: q, count: '10', language: 'fa', format: 'json' })
   const data = await fetchJson(`${GEOCODING_URL}?${params}`)
   if (!Array.isArray(data?.results)) return []
-  return data.results.map((item) => {
+
+  const seen = new Set()
+  const results = []
+  for (const item of data.results) {
+    const name = item.name?.trim()
+    if (!name) continue
     const parts = [item.admin1, item.country].filter(Boolean)
-    return {
+    const subtitle = parts.join('، ') || `${item.latitude.toFixed(2)}, ${item.longitude.toFixed(2)}`
+    // The geocoding API returns several entries for districts/neighbourhoods with the same
+    // name and region (e.g. Tehran). Keep only the most relevant one for each label.
+    const dedupeKey = `${name}|${subtitle}`.toLocaleLowerCase('fa')
+    if (seen.has(dedupeKey)) continue
+    seen.add(dedupeKey)
+    results.push({
       key: `${item.latitude.toFixed(3)},${item.longitude.toFixed(3)}`,
-      name: item.name,
-      subtitle: parts.join('، ') || `${item.latitude.toFixed(2)}, ${item.longitude.toFixed(2)}`,
+      name,
+      subtitle,
       lat: item.latitude,
       lon: item.longitude,
-    }
-  })
+    })
+  }
+  return results
 }
 
 export async function reverseGeocode(lat, lon) {

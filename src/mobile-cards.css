@@ -1,7 +1,8 @@
 /* Mobile layout for province cards (home + favorites). Loaded after style.css. */
 @media (max-width: 520px) {
   main.container > .grid,
-  .favorites-section > .grid {
+  .favorites-section > .grid,
+  .custom-locations > .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }

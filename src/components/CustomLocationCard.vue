@@ -98,3 +98,19 @@ function openDetail() {
     </div>
   </article>
 </template>
+
+<style scoped>
+.asset-card__title,
+.asset-card__label,
+.asset-card__sub {
+  min-width: 0;
+}
+
+.asset-card__sub {
+  overflow-wrap: anywhere;
+}
+
+.asset-card__meta {
+  flex-wrap: wrap;
+}
+</style>

@@ -2,10 +2,12 @@ import { DATA_SOURCES } from '../config.js'
 
 const TIMEOUT_MS = 8000
 
+/** Default weather source selected for new users and fallbacks. */
+export const DEFAULT_SOURCE_ID = 'openweather'
 /** Windy keeps its original location (data root) so existing installs and caches keep working. */
-export const DEFAULT_SOURCE_ID = 'windy'
+export const ROOT_SOURCE_ID = 'windy'
 
-const sourcePrefix = (sourceId) => (sourceId === DEFAULT_SOURCE_ID ? '' : `sources/${encodeURIComponent(sourceId)}/`)
+const sourcePrefix = (sourceId) => (sourceId === ROOT_SOURCE_ID ? '' : `sources/${encodeURIComponent(sourceId)}/`)
 
 async function fetchJson(base, path) {
   const controller = new AbortController()

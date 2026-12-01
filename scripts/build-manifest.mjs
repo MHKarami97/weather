@@ -8,7 +8,8 @@ import { pathToFileURL } from 'node:url'
 import { SnapshotStore } from './lib/snapshot-store.mjs'
 import { createProviders } from './providers/index.mjs'
 
-const DEFAULT_SOURCE_ID = 'windy'
+const DEFAULT_SOURCE_ID = 'openweather'
+const WINDY_ID = 'windy'
 const WINDY_ATTRIBUTION = 'Windy.com (مدل GFS برای پیش‌بینی و CAMS برای کیفیت هوا)'
 
 const countWithData = (latest) => latest.provinces.filter((province) => province.summary).length
@@ -32,7 +33,7 @@ async function readWindyEntry(store) {
   const latest = await store.readRootLatest()
   if (!latest?.provinces) return null
   return toEntry(
-    { ...latest, id: DEFAULT_SOURCE_ID, label: `Windy (${String(latest.model ?? 'gfs').toUpperCase()})` },
+    { ...latest, id: WINDY_ID, label: `Windy (${String(latest.model ?? 'gfs').toUpperCase()})` },
     { attribution: WINDY_ATTRIBUTION },
   )
 }

@@ -1,14 +1,17 @@
 <script setup>
 import { computed } from 'vue'
 import { useWeatherStore } from '../stores/weather.js'
-import { DEFAULT_SOURCE_ID } from '../services/weatherService.js'
+import { DEFAULT_SOURCE_ID, ROOT_SOURCE_ID } from '../services/weatherService.js'
 
-const WINDY_ATTRIBUTION = 'Windy.com (مدل GFS برای پیش‌بینی و CAMS برای کیفیت هوا)'
+const FALLBACK_ATTRIBUTIONS = {
+  [DEFAULT_SOURCE_ID]: 'Weather data provided by OpenWeather (openweathermap.org)',
+  [ROOT_SOURCE_ID]: 'Windy.com (مدل GFS برای پیش‌بینی و CAMS برای کیفیت هوا)',
+}
 const year = new Date().getFullYear()
 const store = useWeatherStore()
 
 const attribution = computed(
-  () => store.currentSource?.attribution || (store.sourceId === DEFAULT_SOURCE_ID ? WINDY_ATTRIBUTION : ''),
+  () => store.currentSource?.attribution || FALLBACK_ATTRIBUTIONS[store.sourceId] || '',
 )
 </script>
 

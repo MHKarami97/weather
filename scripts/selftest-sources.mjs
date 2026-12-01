@@ -157,7 +157,7 @@ try {
   const manifest = await buildManifest(outDir, now)
   assert.deepEqual(manifest.sources.map((s) => s.id), ['open-meteo', 'met-no', 'openweather', 'weatherapi', 'pirate-weather', 'tomorrow-io'])
   assert.ok(manifest.sources.every((s) => s.available > 0 && s.attribution && s.fetchedAtMs))
-  assert.equal(JSON.parse(await readFile(path.join(outDir, 'sources.json'), 'utf8')).defaultSource, 'windy')
+  assert.equal(JSON.parse(await readFile(path.join(outDir, 'sources.json'), 'utf8')).defaultSource, 'openweather')
   console.log('OK', manifest.sources.map((s) => `${s.id}:${s.available}/${s.total}`).join(' '))
 } finally {
   await rm(outDir, { recursive: true, force: true })

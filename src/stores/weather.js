@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia'
 import { DEFAULT_FAVORITES } from '../lib/provinces.js'
-import { DEFAULT_SOURCE_ID, fetchLatest, fetchProvince, fetchSources } from '../services/weatherService.js'
+import { DEFAULT_SOURCE_ID, ROOT_SOURCE_ID, fetchLatest, fetchProvince, fetchSources } from '../services/weatherService.js'
 
 const FAV_KEY = 'weather-favorites'
 const SOURCE_KEY = 'weather-source'
-const cacheKey = (sourceId) => (sourceId === DEFAULT_SOURCE_ID ? 'weather-latest-cache' : `weather-latest-cache:${sourceId}`)
+const cacheKey = (sourceId) => (sourceId === ROOT_SOURCE_ID ? 'weather-latest-cache' : `weather-latest-cache:${sourceId}`)
 
 function readJson(key) {
   try { return JSON.parse(localStorage.getItem(key)) } catch { return null }
@@ -95,7 +95,7 @@ export const useWeatherStore = defineStore('weather', {
       await this.ensureValidSource()
     },
 
-    /** If the saved source no longer has data, fall back to Windy (or the first source that does). */
+    /** If the saved source no longer has data, fall back to the default source (or the first source that does). */
     async ensureValidSource() {
       const usable = this.availableSources
       if (!usable.length || usable.some((s) => s.id === this.sourceId)) return

@@ -29,7 +29,8 @@ const MAX_SNAPSHOT_AGE_MS = 24 * HOUR_MS
 const RAIN_SNOW_CODES = new Set(['storm', 'heavy-rain', 'rain', 'snow', 'sleet'])
 const SOURCE_NAMES = {
   windy: 'Windy',
-  'met-no': 'MET Norway',
+  'met-no': 'Yr.no (MET Norway)',
+  meteoblue: 'Meteoblue',
   'open-meteo': 'Open Meteo',
   openweather: 'Open Weather',
   'pirate-weather': 'Pirate Weather',

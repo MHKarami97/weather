@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useWeatherStore } from '../stores/weather.js'
 import { useReminderStore } from '../stores/reminder.js'
+import { useCustomLocationsStore } from '../stores/customLocations.js'
 import { PROVINCE_BY_ID } from '../lib/provinces.js'
 import { CONDITION_COLORS, describeCondition, pickCurrent, stepHours, sunTimes, windDirLabel } from '../lib/weather.js'
 import { buildReports } from '../lib/reports.js'
@@ -19,14 +20,16 @@ const route = useRoute()
 const router = useRouter()
 const store = useWeatherStore()
 const reminderStore = useReminderStore()
+const customStore = useCustomLocationsStore()
 
 const id = computed(() => route.params.id)
-const meta = computed(() => PROVINCE_BY_ID[id.value] || null)
-const data = computed(() => store.details[id.value] || null)
-const status = computed(() => store.detailStatus[id.value])
-const isFavorite = computed(() => store.favorites.includes(id.value))
-const isSubscribed = computed(() => reminderStore.isSubscribed(id.value))
-const isStale = computed(() => store.provinces.find((p) => p.id === id.value)?.stale)
+const isCustom = computed(() => String(id.value || '').startsWith('custom-'))
+const meta = computed(() => (isCustom.value ? customStore.byId[id.value] || null : PROVINCE_BY_ID[id.value] || null))
+const data = computed(() => (isCustom.value ? customStore.weather[id.value] || null : store.details[id.value] || null))
+const status = computed(() => (isCustom.value ? customStore.status[id.value] : store.detailStatus[id.value]))
+const isFavorite = computed(() => !isCustom.value && store.favorites.includes(id.value))
+const isSubscribed = computed(() => !isCustom.value && reminderStore.isSubscribed(id.value))
+const isStale = computed(() => !isCustom.value && store.provinces.find((p) => p.id === id.value)?.stale)
 
 const now = ref(Date.now())
 let tick = null
@@ -35,8 +38,18 @@ onMounted(() => {
 })
 onBeforeUnmount(() => clearInterval(tick))
 
-watch(id, (v) => { if (v && PROVINCE_BY_ID[v]) store.loadProvince(v) }, { immediate: true })
-watch(() => store.fetchedAtMs, () => { if (meta.value) store.loadProvince(id.value, { force: true }) })
+watch(
+  id,
+  (v) => {
+    if (!v) return
+    if (String(v).startsWith('custom-')) customStore.refreshLocation(v)
+    else if (PROVINCE_BY_ID[v]) store.loadProvince(v)
+  },
+  { immediate: true },
+)
+watch(() => store.fetchedAtMs, () => {
+  if (meta.value && !isCustom.value) store.loadProvince(id.value, { force: true })
+})
 
 const RANGES = [
   { value: 24, label: '۲۴ ساعت' },
@@ -179,8 +192,8 @@ async function share() {
         <header class="detail__title-row">
           <span class="asset-card__icon detail__icon" aria-hidden="true">{{ cond ? cond.icon : '⏳' }}</span>
           <div class="detail__heading">
-            <h1>استان {{ meta.name }}</h1>
-            <span class="detail__chip">مرکز: {{ meta.capital }}</span>
+            <h1>{{ isCustom ? meta.name : `استان ${meta.name}` }}</h1>
+            <span class="detail__chip">{{ isCustom ? meta.subtitle : `مرکز: ${meta.capital}` }}</span>
           </div>
           <div class="detail__actions">
             <button type="button" class="icon-btn" title="اشتراک‌گذاری" aria-label="اشتراک‌گذاری" :disabled="!current" @click="share">
@@ -190,6 +203,7 @@ async function share() {
               </svg>
             </button>
             <button
+              v-if="!isCustom"
               type="button"
               class="icon-btn detail__bell"
               :class="{ 'is-active': isSubscribed }"
@@ -203,6 +217,7 @@ async function share() {
               </svg>
             </button>
             <button
+              v-if="!isCustom"
               type="button"
               class="icon-btn detail__fav"
               :class="{ 'is-active': isFavorite }"
@@ -229,13 +244,13 @@ async function share() {
             <div><dt>بیشینه‌ی امروز</dt><dd><bdi>{{ faTemp(todayRange.max) }}</bdi></dd></div>
           </dl>
           <p class="detail__updated">
-            آخرین دریافت داده‌ی این استان: {{ fmtDateTime(data.fetchedAtMs) }} ({{ relativeFa(data.fetchedAtMs, now) }})
+            آخرین دریافت داده‌ی این {{ isCustom ? 'مکان' : 'استان' }}: {{ fmtDateTime(data.fetchedAtMs) }} ({{ relativeFa(data.fetchedAtMs, now) }})
             <span v-if="isStale" class="asset-card__stale"> - دریافت اخیر ناموفق بود؛ آخرین داده‌ی معتبر نمایش داده می‌شود</span>
           </p>
         </template>
         <p v-else-if="status === 'error'" class="detail__empty detail__empty--page">
-          دریافت اطلاعات این استان ممکن نشد.
-          <button type="button" class="detail__retry" @click="store.loadProvince(id, { force: true })">تلاش دوباره</button>
+          دریافت اطلاعات این {{ isCustom ? 'مکان' : 'استان' }} ممکن نشد.
+          <button type="button" class="detail__retry" @click="isCustom ? customStore.refreshLocation(id, { force: true }) : store.loadProvince(id, { force: true })">تلاش دوباره</button>
         </p>
         <p v-else class="detail__empty detail__empty--page">در حال بارگذاری…</p>
       </section>
@@ -262,7 +277,7 @@ async function share() {
 
         <h2 class="section-title">گزارش‌های کاربردی</h2>
         <ReportList :reports="reports" />
-        <ProvinceAlerts v-if="meta" :province-id="id" />
+        <ProvinceAlerts v-if="meta && !isCustom" :province-id="id" />
 
         <template v-if="hasAir">
           <h2 class="section-title">کیفیت هوا</h2>

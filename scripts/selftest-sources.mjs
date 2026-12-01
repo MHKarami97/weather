@@ -69,6 +69,23 @@ const owmBody = () => ({
   })),
 })
 
+const meteoblueBody = () => {
+  const times = hourly(48)
+  return {
+    data_1h: {
+      time: times.map((t) => isoZ(t)),
+      temperature: times.map((_, i) => wave(i, 10, 6)),
+      felttemperature: times.map((_, i) => wave(i, 9, 6)),
+      relativehumidity: times.map(() => 50),
+      windspeed: times.map(() => 15),
+      winddirection: times.map(() => 180),
+      sealevelpressure: times.map(() => 1012),
+      precipitation: times.map((_, i) => (i === 6 ? 1.5 : 0)),
+      snowfraction: times.map(() => 0),
+    },
+  }
+}
+
 const pirateBody = () => ({
   hourly: { data: hourly(72).map((t, i) => ({
     time: t / 1000, temperature: wave(i, 9, 6), apparentTemperature: 8, dewPoint: 2, humidity: 0.5, pressure: 1010,
@@ -97,6 +114,7 @@ globalThis.fetch = async (url, init = {}) => {
     case 'air-quality-api.open-meteo.com': return respond(openMeteoAirBody(locations))
     case 'api.met.no': return respond(metBody())
     case 'api.openweathermap.org': return respond(owmBody())
+    case 'my.meteoblue.com': return respond(meteoblueBody())
     case 'api.pirateweather.net': return respond(pirateBody())
     case 'api.tomorrow.io': return respond(tomorrowBody())
     case 'api.weatherapi.com': return respond(weatherApiBody())
@@ -104,7 +122,7 @@ globalThis.fetch = async (url, init = {}) => {
   }
 }
 
-const env = { OPENWEATHER_API_KEY: 'k1', WEATHERAPI_KEY: 'k2', PIRATE_WEATHER_API_KEY: 'k3', TOMORROW_API_KEY: 'k4', MET_USER_AGENT: 'selftest/1.0 test@example.com' }
+const env = { OPENWEATHER_API_KEY: 'k1', METEOBLUE_API_KEY: 'k5', WEATHERAPI_KEY: 'k2', PIRATE_WEATHER_API_KEY: 'k3', TOMORROW_API_KEY: 'k4', MET_USER_AGENT: 'selftest/1.0 test@example.com' }
 const outDir = await mkdtemp(path.join(os.tmpdir(), 'weather-sources-'))
 const store = new SnapshotStore(outDir)
 const log = { warn: () => {} }
@@ -155,7 +173,7 @@ try {
   assert.equal(keyless.status, RunStatus.SKIPPED)
 
   const manifest = await buildManifest(outDir, now)
-  assert.deepEqual(manifest.sources.map((s) => s.id), ['open-meteo', 'met-no', 'openweather', 'weatherapi', 'pirate-weather', 'tomorrow-io'])
+  assert.deepEqual(manifest.sources.map((s) => s.id), ['open-meteo', 'met-no', 'openweather', 'meteoblue', 'weatherapi', 'pirate-weather', 'tomorrow-io'])
   assert.ok(manifest.sources.every((s) => s.available > 0 && s.attribution && s.fetchedAtMs))
   assert.equal(JSON.parse(await readFile(path.join(outDir, 'sources.json'), 'utf8')).defaultSource, 'openweather')
   console.log('OK', manifest.sources.map((s) => `${s.id}:${s.available}/${s.total}`).join(' '))

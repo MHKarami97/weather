@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useWeatherStore } from '../stores/weather.js'
 import FavoritesBar from '../components/FavoritesBar.vue'
+import CustomLocationsBar from '../components/CustomLocationsBar.vue'
 import ProvinceGrid from '../components/ProvinceGrid.vue'
 import CollapsibleSection from '../components/CollapsibleSection.vue'
 import AlertsPanel from '../components/AlertsPanel.vue'
@@ -20,6 +21,8 @@ const showOverview = computed(() => !isSearching.value && store.provinces.length
     <CollapsibleSection v-if="showOverview" storage-key="alerts" title="هشدار باران و برف">
       <AlertsPanel />
     </CollapsibleSection>
+
+    <CustomLocationsBar v-if="!isSearching" />
 
     <CollapsibleSection v-if="showOverview" storage-key="map" title="نقشه آب‌وهوای ایران">
       <IranWeatherMap />

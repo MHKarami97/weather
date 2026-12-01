@@ -12,7 +12,7 @@ function symbolToPtype(symbol = '') {
 
 export class MetNoProvider extends BaseProvider {
   get id() { return 'met-no' }
-  get label() { return 'MET Norway' }
+  get label() { return 'Yr.no (MET Norway)' }
   get model() { return 'locationforecast-2.0' }
   get attribution() { return 'Data from MET Norway (api.met.no)، تحت مجوز Creative Commons' }
   get concurrency() { return 2 }

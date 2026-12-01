@@ -182,7 +182,6 @@ const hasCards = computed(() => customStore.cards.length > 0)
 .custom-locations__search-wrap {
   position: relative;
   z-index: 50;
-  flex: 1 1 280px;
   min-width: 0;
 }
 

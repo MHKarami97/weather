@@ -22,11 +22,11 @@ const showOverview = computed(() => !isSearching.value && store.provinces.length
       <AlertsPanel />
     </CollapsibleSection>
 
-    <CustomLocationsBar v-if="!isSearching" />
-
     <CollapsibleSection v-if="showOverview" storage-key="map" title="نقشه آب‌وهوای ایران">
       <IranWeatherMap />
     </CollapsibleSection>
+
+    <CustomLocationsBar v-if="!isSearching" />
 
     <h2 class="section-title" style="margin-top: 24px">
       {{ isSearching ? 'نتایج جستجو' : 'همه استان‌ها' }}

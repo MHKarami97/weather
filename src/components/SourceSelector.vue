@@ -1,22 +1,36 @@
 <script setup>
 import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import { useWeatherStore } from '../stores/weather.js'
 import { relativeFa } from '../utils/format.js'
 
 const props = defineProps({ now: { type: Number, required: true } })
 
 const OUTDATED_AFTER_INTERVALS = 3
+// Sources that do not need an API key. They are the only relevant choices for custom locations.
+const KEYLESS_SOURCE_IDS = new Set(['open-meteo', 'met-no'])
 const store = useWeatherStore()
+const route = useRoute()
 
-const options = computed(() =>
-  store.availableSources.map((source) => ({
+const isCustomDetail = computed(
+  () => route.name === 'province' && String(route.params.id || '').startsWith('custom-'),
+)
+
+const options = computed(() => {
+  const sources = isCustomDetail.value
+    ? store.availableSources.filter(
+        (source) => source.requiresKey === false || (source.requiresKey == null && KEYLESS_SOURCE_IDS.has(source.id)),
+      )
+    : store.availableSources
+
+  return sources.map((source) => ({
     id: source.id,
     label: source.label,
     ago: relativeFa(source.fetchedAtMs, props.now),
     isActive: source.id === store.sourceId,
     isOutdated: props.now - source.fetchedAtMs > OUTDATED_AFTER_INTERVALS * source.intervalMinutes * 60_000,
-  })),
-)
+  }))
+})
 </script>
 
 <template>

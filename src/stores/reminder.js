@@ -34,6 +34,8 @@ function readJson(key, fallback = []) {
   }
 }
 
+const isCustomLocation = (provinceId) => typeof provinceId === 'string' && provinceId.startsWith('custom-')
+
 export const useReminderStore = defineStore('reminder', {
   state: () => ({
     linkCode: getStoredLinkCode(),
@@ -108,7 +110,7 @@ export const useReminderStore = defineStore('reminder', {
     },
 
     openSyncModal(provinceId = null) {
-      this.pendingProvinceId = provinceId
+      this.pendingProvinceId = provinceId && !isCustomLocation(provinceId) ? provinceId : null
       this.modalOpen = true
       this.checkStatus()
     },
@@ -119,6 +121,7 @@ export const useReminderStore = defineStore('reminder', {
     },
 
     async subscribe(provinceId) {
+      if (isCustomLocation(provinceId)) return false
       if (!this.linked) {
         this.openSyncModal(provinceId)
         return false
@@ -146,6 +149,7 @@ export const useReminderStore = defineStore('reminder', {
     },
 
     async unsubscribe(provinceId) {
+      if (isCustomLocation(provinceId)) return false
       if (!this.linked) return false
 
       this.loading = true
@@ -170,6 +174,7 @@ export const useReminderStore = defineStore('reminder', {
     },
 
     async toggleSubscription(provinceId) {
+      if (isCustomLocation(provinceId)) return
       if (!this.linked) {
         this.openSyncModal(provinceId)
         return

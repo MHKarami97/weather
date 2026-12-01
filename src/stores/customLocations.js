@@ -3,7 +3,8 @@ import { fetchCustomWeather } from '../services/customLocationService.js'
 
 const LOCATIONS_KEY = 'weather-custom-locations'
 const CACHE_KEY = 'weather-custom-weather-cache'
-const STALE_MS = 15 * 60 * 1000
+// Weather for custom locations is refreshed automatically once it is one hour old.
+const STALE_MS = 60 * 60 * 1000
 
 function readJson(key, fallback) {
   try {
@@ -49,6 +50,14 @@ export const useCustomLocationsStore = defineStore('customLocations', {
           fetchedAtMs: cached?.fetchedAtMs || null,
         }
       })
+    },
+    lastFetchedAtMs(state) {
+      let latest = null
+      for (const loc of state.locations) {
+        const fetchedAt = state.weather[loc.id]?.fetchedAtMs
+        if (fetchedAt && (!latest || fetchedAt > latest)) latest = fetchedAt
+      }
+      return latest
     },
   },
 

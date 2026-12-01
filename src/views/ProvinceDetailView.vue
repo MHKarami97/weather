@@ -195,7 +195,7 @@ async function share() {
             <h1>{{ isCustom ? meta.name : `استان ${meta.name}` }}</h1>
             <span class="detail__chip">{{ isCustom ? meta.subtitle : `مرکز: ${meta.capital}` }}</span>
           </div>
-          <div class="detail__actions">
+          <div v-if="!isCustom" class="detail__actions">
             <button type="button" class="icon-btn" title="اشتراک‌گذاری" aria-label="اشتراک‌گذاری" :disabled="!current" @click="share">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />

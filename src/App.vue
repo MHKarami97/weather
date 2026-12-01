@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted } from 'vue'
 import { useWeatherStore } from './stores/weather.js'
 import { useReminderStore } from './stores/reminder.js'
+import { useCustomLocationsStore } from './stores/customLocations.js'
 import { REFRESH_INTERVAL_MS } from './config.js'
 import AppHeader from './components/AppHeader.vue'
 import AppFooter from './components/AppFooter.vue'
@@ -10,17 +11,25 @@ import TelegramSyncModal from './components/TelegramSyncModal.vue'
 
 const store = useWeatherStore()
 const reminderStore = useReminderStore()
+const customStore = useCustomLocationsStore()
 let timerId = null
 
+function refreshAll() {
+  store.refresh()
+  // The store only fetches locations whose cached data is older than one hour.
+  customStore.refreshAll()
+}
+
 function onVisible() {
-  if (document.visibilityState === 'visible') store.refresh()
+  if (document.visibilityState === 'visible') refreshAll()
 }
 
 onMounted(() => {
   store.loadFromCache()
   store.refresh()
+  customStore.refreshAll()
   reminderStore.init()
-  timerId = setInterval(() => store.refresh(), REFRESH_INTERVAL_MS)
+  timerId = setInterval(refreshAll, REFRESH_INTERVAL_MS)
   document.addEventListener('visibilitychange', onVisible)
 })
 

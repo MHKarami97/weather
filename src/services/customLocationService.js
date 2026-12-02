@@ -1,5 +1,6 @@
 import { aggregateDaily, apparentTemp, buildSummary, round } from '../lib/weather.js'
 
+const PHOTON_URL = 'https://photon.komoot.io/api/'
 const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search'
 const NOMINATIM_REVERSE_URL = 'https://nominatim.openstreetmap.org/reverse'
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast'
@@ -110,34 +111,63 @@ function normalizeAir(body, nowMs) {
   return rows
 }
 
-export async function searchLocations(query) {
-  const q = query.trim()
-  if (q.length < 2) return []
-  const params = new URLSearchParams({ name: q, count: '10', language: 'fa', format: 'json' })
-  const data = await fetchJson(`${GEOCODING_URL}?${params}`)
-  if (!Array.isArray(data?.results)) return []
-
+function dedupeLocations(items, limit = 6) {
   const seen = new Set()
   const results = []
-  for (const item of data.results) {
+  for (const item of items) {
     const name = item.name?.trim()
-    if (!name) continue
-    const parts = [item.admin1, item.country].filter(Boolean)
-    const subtitle = parts.join('، ') || `${item.latitude.toFixed(2)}, ${item.longitude.toFixed(2)}`
-    // The geocoding API returns several entries for districts/neighbourhoods with the same
-    // name and region (e.g. Tehran). Keep only the most relevant one for each label.
+    if (!name || item.lat == null || item.lon == null) continue
+    const subtitle = item.subtitle || `${item.lat.toFixed(2)}, ${item.lon.toFixed(2)}`
     const dedupeKey = `${name}|${subtitle}`.toLocaleLowerCase('fa')
     if (seen.has(dedupeKey)) continue
     seen.add(dedupeKey)
     results.push({
-      key: `${item.latitude.toFixed(3)},${item.longitude.toFixed(3)}`,
+      key: `${item.lat.toFixed(3)},${item.lon.toFixed(3)},${results.length}`,
       name,
       subtitle,
-      lat: item.latitude,
-      lon: item.longitude,
+      lat: item.lat,
+      lon: item.lon,
     })
+    if (results.length >= limit) break
   }
   return results
+}
+
+export async function searchLocations(query) {
+  const q = query.trim()
+  if (q.length < 2) return []
+
+  try {
+    const params = new URLSearchParams({ q, limit: '10' })
+    const data = await fetchJson(`${PHOTON_URL}?${params}`, 6000)
+    if (Array.isArray(data?.features) && data.features.length) {
+      const mapped = data.features.map((f) => {
+        const [lon, lat] = f.geometry?.coordinates || []
+        const p = f.properties || {}
+        const name = p.name || p.city || p.state
+        const subtitle = [p.city !== name ? p.city : null, p.state !== name ? p.state : null, p.country]
+          .filter(Boolean)
+          .join('، ')
+        return { name, subtitle, lat, lon }
+      })
+      const results = dedupeLocations(mapped)
+      if (results.length) return results
+    }
+  } catch {
+    // Fallback to Open-Meteo geocoding if Photon is unreachable
+  }
+
+  const params = new URLSearchParams({ name: q, count: '10', language: 'fa', format: 'json' })
+  const data = await fetchJson(`${GEOCODING_URL}?${params}`)
+  if (!Array.isArray(data?.results)) return []
+  return dedupeLocations(
+    data.results.map((item) => ({
+      name: item.name,
+      subtitle: [item.admin1, item.country].filter(Boolean).join('، '),
+      lat: item.latitude,
+      lon: item.longitude,
+    })),
+  )
 }
 
 export async function reverseGeocode(lat, lon) {

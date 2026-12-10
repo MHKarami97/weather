@@ -92,7 +92,7 @@
 .stat-grid {
   display: grid;
   gap: 12px;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
   margin-bottom: 16px;
 }
 .stat {
@@ -103,7 +103,7 @@
   min-width: 0;
 }
 .stat__label { font-size: 0.74rem; color: var(--text-muted); }
-.stat__value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+.stat__value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; overflow-wrap: anywhere; }
 .stat__value small { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
 .stat__value--hot { color: #ef4444; }
 .stat__value--cold { color: #38bdf8; }
@@ -178,6 +178,21 @@
 @media (max-width: 560px) {
   .rain-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; }
   .rain-row__meter { display: none; }
+  .stat-grid { grid-template-columns: 1fr; }
+}
+
+/* Segmented controls fill the row on phones so long Persian labels never overflow. */
+@media (max-width: 640px) {
+  .page-head__actions { width: 100%; }
+  .page-head__actions .seg { width: 100%; max-width: 100%; }
+  .page-head__actions .seg__btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 8px;
+    font-size: 0.74rem;
+    line-height: 1.5;
+    white-space: normal;
+  }
 }
 
 /* ================= Temperature ================= */

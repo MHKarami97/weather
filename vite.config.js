@@ -37,7 +37,7 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            urlPattern: /\/data\/(?:sources\/[^/]+\/(?:latest|provinces\/[^/]+)\.json|irimo\/(?:latest|warnings)\.json|sources\.json)/,
+            urlPattern: /\/data\/(?:sources\/[^/]+\/(?:latest|provinces\/[^/]+)\.json|irimo\/(?:latest|warnings)\.json|sources\.json)|\/irimo\/(?:latest|warnings)\.json/,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'weather-data-cache',

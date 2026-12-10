@@ -26,6 +26,14 @@ GitHub Action (هر ۱ ساعت)  →  scripts/fetch-weather.mjs  →  Windy API
 - اگر دریافت یک استان شکست بخورد، آخرین فایل معتبر همان استان حفظ می‌شود.
 - با تغییر داده نیازی به build مجدد سایت نیست.
 
+### هشدارهای IRIMO
+سایت `www.irimo.ir` فقط از داخل ایران قابل دسترسی است؛ بنابراین GitHub Actions نمی‌تواند آرشیو هشدارها را بگیرد.
+یک نسخه‌ی snapshot در `public/irimo/warnings.json` نگهداری می‌شود و اگر فایل شاخه‌ی `data` موجود نباشد، صفحه‌ی هشدارها از همین snapshot می‌خواند.
+برای به‌روزرسانی آرشیو (از داخل ایران) و کامیت آن:
+```bash
+npm run irimo:snapshot
+```
+
 ## راه‌اندازی
 1. ریپو را روی GitHub بسازید و کد را در شاخه‌ی `main` push کنید.
 2. Settings → Secrets and variables → Actions → New repository secret: نام `WINDY_API_KEY` و مقدار کلید Windy.

@@ -149,7 +149,12 @@ export const useIrimoStore = defineStore('irimo', {
       const hadData = Boolean(this.warnings)
       this.warningsStatus = 'loading'
       try {
-        this.warnings = await fetchIrimoWarnings()
+        const payload = await fetchIrimoWarnings()
+        // وضعیت «فعال» بر اساس زمان حال دوباره محاسبه می‌شود تا snapshot قدیمی هم درست نمایش داده شود.
+        this.warnings = {
+          ...payload,
+          items: payload.items.map((item) => ({ ...item, active: isWarningActive(item) })),
+        }
         this.warningsLoadedAt = Date.now()
         writeCache(WARNINGS_CACHE, this.warnings)
         this.warningsStatus = 'ok'

@@ -66,15 +66,13 @@ const activeLabel = computed(() => props.tabs.find((tab) => tab.id === active.va
 .map-tabs__bar {
   display: flex;
   gap: 8px;
-  padding: 4px 4px 8px;
+  padding: 4px;
   margin-bottom: 12px;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--bg-elevated);
   overflow-x: auto;
   overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--text-muted) 45%, transparent) transparent;
 }
 .map-tabs__btn {
   flex: 1 0 auto;

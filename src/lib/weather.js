@@ -49,7 +49,7 @@ export const windSpeed = (u, v) => (u == null || v == null ? null : Math.hypot(u
 /** جهتی که باد از آن می‌وزد (درجه، ۰ = شمال) */
 export const windFromDeg = (u, v) => (u == null || v == null ? null : (Math.atan2(-u, -v) / RAD + 360) % 360)
 const DIRS = ['شمال', 'شمال‌شرق', 'شرق', 'جنوب‌شرق', 'جنوب', 'جنوب‌غرب', 'غرب', 'شمال‌غرب']
-export const windDirLabel = (deg) => (deg == null ? '—' : DIRS[Math.round(deg / 45) % 8])
+export const windDirLabel = (deg) => (deg == null ? '-' : DIRS[Math.round(deg / 45) % 8])
 
 /** دمای محسوس (Steadman): دما °C، رطوبت %، باد m/s */
 export function apparentTemp(t, rh, wMs) {

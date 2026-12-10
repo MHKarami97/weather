@@ -35,7 +35,7 @@ const accentOf = (station) => {
   return CONDITION_COLORS[station.condition?.code] || CONDITION_COLORS.cloudy
 }
 const updated = (station) =>
-  station.stamp ? new Date(station.stamp).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : '—'
+  station.stamp ? new Date(station.stamp).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }) : '-'
 </script>
 
 <template>
@@ -84,12 +84,12 @@ const updated = (station) =>
       <div class="stat-grid">
         <div class="card stat">
           <span class="stat__label">گرم‌ترین ایستگاه</span>
-          <strong class="stat__value">{{ warmest ? faTemp(warmest.t) : '—' }}</strong>
+          <strong class="stat__value">{{ warmest ? faTemp(warmest.t) : '-' }}</strong>
           <span v-if="warmest" class="stat__sub">{{ warmest.name }} · {{ warmest.province }}</span>
         </div>
         <div class="card stat">
           <span class="stat__label">سردترین ایستگاه</span>
-          <strong class="stat__value">{{ coldest ? faTemp(coldest.t) : '—' }}</strong>
+          <strong class="stat__value">{{ coldest ? faTemp(coldest.t) : '-' }}</strong>
           <span v-if="coldest" class="stat__sub">{{ coldest.name }} · {{ coldest.province }}</span>
         </div>
         <div class="card stat">

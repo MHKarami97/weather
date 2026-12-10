@@ -90,7 +90,7 @@ const openStations = () => {
         </div>
         <div class="card stat">
           <span class="stat__label">بیشترین بارش</span>
-          <strong class="stat__value">{{ heaviest ? `${fa(amountOf(heaviest), 1)} <small>mm</small>` : '—' }}</strong>
+          <strong class="stat__value">{{ heaviest ? `${fa(amountOf(heaviest), 1)} <small>mm</small>` : '-' }}</strong>
           <span v-if="heaviest" class="stat__sub">{{ nameOf(heaviest) }}</span>
         </div>
         <div class="card stat">

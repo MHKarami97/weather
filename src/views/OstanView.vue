@@ -80,7 +80,7 @@ const accentOf = (province) => {
             </div>
             <div>
               <dt>بارش ۲۴ ساعته</dt>
-              <dd><bdi>{{ typeof province.rain24 === 'number' ? `${fa(province.rain24, 1)} mm` : '—' }}</bdi></dd>
+              <dd><bdi>{{ typeof province.rain24 === 'number' ? `${fa(province.rain24, 1)} mm` : '-' }}</bdi></dd>
             </div>
             <div>
               <dt>ایستگاه‌ها</dt>

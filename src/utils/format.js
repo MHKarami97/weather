@@ -1,9 +1,9 @@
 const TZ = 'Asia/Tehran'
 
 export const fa = (n, d = 0) =>
-  n === null || n === undefined || Number.isNaN(n) ? '—' : Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d })
+  n === null || n === undefined || Number.isNaN(n) ? '-' : Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d })
 
-export const faTemp = (n) => (n === null || n === undefined ? '—' : `${fa(Math.round(n))}°`)
+export const faTemp = (n) => (n === null || n === undefined ? '-' : `${fa(Math.round(n))}°`)
 
 const dtFull = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   timeZone: TZ, year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
@@ -16,7 +16,7 @@ const dtTooltip = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
   timeZone: TZ, weekday: 'short', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
 })
 
-export const fmtDateTime = (ms) => (ms ? dtFull.format(ms) : '—')
+export const fmtDateTime = (ms) => (ms ? dtFull.format(ms) : '-')
 export const fmtTime = (ms) => dtTime.format(ms)
 export const fmtWeekdayShort = (ms) => dtWeekdayShort.format(ms)
 export const fmtWeekday = (ms) => dtWeekday.format(ms)
@@ -24,7 +24,7 @@ export const fmtDayMonth = (ms) => dtDayMonth.format(ms)
 export const fmtTooltip = (ms) => dtTooltip.format(ms)
 
 export function relativeFa(ms, now = Date.now()) {
-  if (!ms) return '—'
+  if (!ms) return '-'
   const sec = Math.max(0, Math.round((now - ms) / 1000))
   if (sec < 60) return 'چند لحظه پیش'
   const min = Math.round(sec / 60)

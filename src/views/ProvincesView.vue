@@ -51,7 +51,7 @@ const provinces = computed(() => {
         <article v-for="province in irimo.provinces" :key="province.id" class="card center-chip">
           <span class="center-chip__name">{{ province.name }}</span>
           <bdi class="center-chip__temp">{{ faTemp(province.t) }}</bdi>
-          <span class="center-chip__cond">{{ province.condition?.label || '—' }}</span>
+          <span class="center-chip__cond">{{ province.condition?.label || '-' }}</span>
         </article>
       </div>
     </template>

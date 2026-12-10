@@ -156,7 +156,7 @@ export function irimoCondition(code, isDay = true) {
   const c = Number(code)
   const text = irimoWeatherText(c)
   const day = isDay !== false
-  if (!Number.isFinite(c)) return condition(day ? 'clear-day' : 'clear-night', '—', day ? '☀️' : '🌙')
+  if (!Number.isFinite(c)) return condition(day ? 'clear-day' : 'clear-night', '-', day ? '☀️' : '🌙')
   if (c === 1) return condition(day ? 'clear-day' : 'clear-night', text || 'صاف', day ? '☀️' : '🌙')
   if (c === 2 || c === 3) return condition(day ? 'partly-day' : 'partly-night', text, '🌤️')
   if (c === 4 || c === 5 || c === 6 || c === 7 || c === 8 || c === 9 || c === 47)
@@ -176,14 +176,14 @@ export function irimoCondition(code, isDay = true) {
   if (c === 40 || c === 49 || c === 53) return condition('dust', text || 'هوا آلوده', '😷')
   if (c === 41) return condition('cloudy', text || 'شرجی', '💧')
   if (c === 48) return condition(day ? 'clear-day' : 'clear-night', text || 'بدون بارش', day ? '☀️' : '🌙')
-  return condition(day ? 'partly-day' : 'partly-night', text || '—', '🌤️')
+  return condition(day ? 'partly-day' : 'partly-night', text || '-', '🌤️')
 }
 
 /** دسته‌بندی متن پیش‌بینی (forecast.php) به وضعیت مشترک. */
 export function conditionFromIrimoText(text, isDay = true) {
   const value = String(text ?? '')
   const day = isDay !== false
-  if (!value.trim()) return condition(day ? 'clear-day' : 'clear-night', '—', day ? '☀️' : '🌙')
+  if (!value.trim()) return condition(day ? 'clear-day' : 'clear-night', '-', day ? '☀️' : '🌙')
   if (value.includes('برف') || value.includes('کولاک')) return condition('snow', 'بارش برف', '🌨️')
   if (value.includes('تگرگ')) return condition('sleet', 'تگرگ', '🌨️')
   if (value.includes('رعد') || value.includes('توفان')) return condition('storm', 'رعد و برق', '⛈️')
@@ -198,7 +198,7 @@ export function conditionFromIrimoText(text, isDay = true) {
   if (value.includes('ابری') || value.includes('ابر'))
     return condition(value.includes('نیمه') || value.includes('قسمتی') ? 'partly-day' : 'cloudy', value.trim(), '☁️')
   if (value.includes('باد')) return condition('wind', 'وزش باد', '💨')
-  return condition(day ? 'partly-day' : 'partly-night', value.trim() || '—', '🌤️')
+  return condition(day ? 'partly-day' : 'partly-night', value.trim() || '-', '🌤️')
 }
 
 export const WARNING_LEVELS = Object.freeze({

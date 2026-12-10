@@ -93,7 +93,7 @@ const reports = computed(() =>
     : [],
 )
 
-const instability = (cape) => (cape == null ? '—' : cape < 300 ? 'پایدار' : cape < 1000 ? 'کمی ناپایدار' : cape < 2500 ? 'ناپایدار' : 'بسیار ناپایدار')
+const instability = (cape) => (cape == null ? '-' : cape < 300 ? 'پایدار' : cape < 1000 ? 'کمی ناپایدار' : cape < 2500 ? 'ناپایدار' : 'بسیار ناپایدار')
 
 const tiles = computed(() => {
   const c = current.value
@@ -106,7 +106,7 @@ const tiles = computed(() => {
     { label: 'پوشش ابر', value: `${fa(c.cloud)}٪`, sub: `پایین ${fa(c.low)} · میانی ${fa(c.mid)} · بالا ${fa(c.high)}` },
     { label: 'بارش ۲۴ ساعت آینده', value: `${fa(next24Precip.value, 1)} mm` },
     { label: 'ناپایداری جوی', value: instability(c.cape), sub: `CAPE ${fa(c.cape)} J/kg` },
-    { label: 'طلوع / غروب', value: sun.value.sunrise ? `${fmtTime(sun.value.sunrise)} / ${fmtTime(sun.value.sunset)}` : '—' },
+    { label: 'طلوع / غروب', value: sun.value.sunrise ? `${fmtTime(sun.value.sunrise)} / ${fmtTime(sun.value.sunset)}` : '-' },
   ]
 })
 

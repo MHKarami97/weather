@@ -63,12 +63,12 @@ const nationalCold = computed(() => {
       <div class="stat-grid">
         <div class="card stat">
           <span class="stat__label">گرم‌ترین بیشینه کشور</span>
-          <strong class="stat__value stat__value--hot">{{ nationalWarm ? faTemp(nationalWarm.warm.tMax) : '—' }}</strong>
+          <strong class="stat__value stat__value--hot">{{ nationalWarm ? faTemp(nationalWarm.warm.tMax) : '-' }}</strong>
           <span v-if="nationalWarm" class="stat__sub">{{ nationalWarm.warm.station }} · {{ nationalWarm.name }}</span>
         </div>
         <div class="card stat">
           <span class="stat__label">سردترین کمینه کشور</span>
-          <strong class="stat__value stat__value--cold">{{ nationalCold ? faTemp(nationalCold.cold.tMin) : '—' }}</strong>
+          <strong class="stat__value stat__value--cold">{{ nationalCold ? faTemp(nationalCold.cold.tMin) : '-' }}</strong>
           <span v-if="nationalCold" class="stat__sub">{{ nationalCold.cold.station }} · {{ nationalCold.name }}</span>
         </div>
         <div class="card stat">
@@ -94,12 +94,12 @@ const nationalCold = computed(() => {
           <div class="mm-card__body">
             <div class="mm-card__cell" :class="mode === 'max' ? 'mm-card__cell--hot' : 'mm-card__cell--cold'">
               <span class="mm-card__label">بیشینه</span>
-              <strong class="mm-card__value">{{ row.warm ? faTemp(row.warm.tMax) : '—' }}</strong>
+              <strong class="mm-card__value">{{ row.warm ? faTemp(row.warm.tMax) : '-' }}</strong>
               <span v-if="row.warm" class="mm-card__station">{{ row.warm.station }}</span>
             </div>
             <div class="mm-card__cell" :class="mode === 'min' ? 'mm-card__cell--cold' : ''">
               <span class="mm-card__label">کمینه</span>
-              <strong class="mm-card__value">{{ row.cold ? faTemp(row.cold.tMin) : '—' }}</strong>
+              <strong class="mm-card__value">{{ row.cold ? faTemp(row.cold.tMin) : '-' }}</strong>
               <span v-if="row.cold" class="mm-card__station">{{ row.cold.station }}</span>
             </div>
           </div>

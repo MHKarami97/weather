@@ -69,7 +69,7 @@ const enabledCount = computed(() => HOME_SECTIONS.filter((section) => settings.i
         </div>
         <div>
           <dt>آخرین دریافت</dt>
-          <dd>{{ weather.fetchedAtMs ? `${relativeFa(weather.fetchedAtMs)} (${weather.fetchedAtMs ? new Date(weather.fetchedAtMs).toLocaleTimeString('fa-IR') : '—'})` : '—' }}</dd>
+          <dd>{{ weather.fetchedAtMs ? `${relativeFa(weather.fetchedAtMs)} (${weather.fetchedAtMs ? new Date(weather.fetchedAtMs).toLocaleTimeString('fa-IR') : '-'})` : '-' }}</dd>
         </div>
         <div>
           <dt>وضعیت</dt>

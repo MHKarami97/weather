@@ -87,19 +87,16 @@ const nationalCold = computed(() => {
         <article v-for="row in rows" :key="row.id" class="card mm-card">
           <header class="mm-card__head">
             <strong>{{ row.name }}</strong>
-            <span v-if="mode === 'max' ? row.warm : row.cold" class="mm-card__badge" :class="mode === 'max' ? 'is-hot' : 'is-cold'">
-              {{ mode === 'max' ? 'بیشینه' : 'کمینه' }}
-            </span>
           </header>
           <div class="mm-card__body">
-            <div class="mm-card__cell" :class="mode === 'max' ? 'mm-card__cell--hot' : 'mm-card__cell--cold'">
+            <div class="mm-card__cell mm-card__cell--hot">
               <span class="mm-card__label">بیشینه</span>
-              <strong class="mm-card__value">{{ row.warm ? faTemp(row.warm.tMax) : '-' }}</strong>
+              <strong class="mm-card__value mm-card__value--hot">{{ row.warm ? faTemp(row.warm.tMax) : '-' }}</strong>
               <span v-if="row.warm" class="mm-card__station">{{ row.warm.station }}</span>
             </div>
-            <div class="mm-card__cell" :class="mode === 'min' ? 'mm-card__cell--cold' : ''">
+            <div class="mm-card__cell mm-card__cell--cold">
               <span class="mm-card__label">کمینه</span>
-              <strong class="mm-card__value">{{ row.cold ? faTemp(row.cold.tMin) : '-' }}</strong>
+              <strong class="mm-card__value mm-card__value--cold">{{ row.cold ? faTemp(row.cold.tMin) : '-' }}</strong>
               <span v-if="row.cold" class="mm-card__station">{{ row.cold.station }}</span>
             </div>
           </div>

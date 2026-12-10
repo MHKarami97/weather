@@ -103,18 +103,13 @@ const fieldEntries = (item) =>
   <main class="container page">
     <PageHeader
       title="هشدارهای هواشناسی"
-      subtitle="آرشیو کامل هشدارهای سازمان هواشناسی با متن کامل، جستجو و فیلتر بر اساس سطح و دسته‌بندی."
+      subtitle="آرشیو کامل هشدارهای سازمان هواشناسی با متن کامل."
     >
-      <template #actions>
-        <button type="button" class="ghost-btn" :disabled="irimo.warningsStatus === 'loading'" @click="irimo.loadWarnings(true)">
-          {{ irimo.warningsStatus === 'loading' ? 'در حال بروزرسانی…' : 'بروزرسانی' }}
-        </button>
-      </template>
     </PageHeader>
 
     <div v-if="irimo.warnings" class="warn-tabs" role="tablist" aria-label="بخش هشدارها">
       <button type="button" role="tab" class="warn-tabs__btn" :class="{ 'is-active': tab === 'all' }" :aria-selected="tab === 'all'" @click="tab = 'all'">
-        همه هشدارها
+        همه 
         <span class="warn-tabs__count">{{ fa(irimo.warningItems.length) }}</span>
       </button>
       <button type="button" role="tab" class="warn-tabs__btn" :class="{ 'is-active': tab === 'active' }" :aria-selected="tab === 'active'" @click="tab = 'active'">
@@ -122,7 +117,7 @@ const fieldEntries = (item) =>
         <span class="warn-tabs__count warn-tabs__count--active">{{ fa(irimo.activeWarnings.length) }}</span>
       </button>
       <button type="button" role="tab" class="warn-tabs__btn" :class="{ 'is-active': tab === 'home' }" :aria-selected="tab === 'home'" @click="tab = 'home'">
-        هشدارهای صفحه اصلی
+        بارش
       </button>
     </div>
 

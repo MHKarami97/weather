@@ -16,11 +16,14 @@ const isCustomDetail = computed(
   () => route.name === 'province' && String(route.params.id || '').startsWith('custom-'),
 )
 
+const canServeCustom = (source) => {
+  if (source.supportsCustom != null) return source.supportsCustom === true
+  return source.requiresKey === false || (source.requiresKey == null && KEYLESS_SOURCE_IDS.has(source.id))
+}
+
 const options = computed(() => {
   const sources = isCustomDetail.value
-    ? store.availableSources.filter(
-        (source) => source.requiresKey === false || (source.requiresKey == null && KEYLESS_SOURCE_IDS.has(source.id)),
-      )
+    ? store.availableSources.filter(canServeCustom)
     : store.availableSources
 
   return sources.map((source) => ({

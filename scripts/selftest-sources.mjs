@@ -105,6 +105,49 @@ const weatherApiBody = () => ({
       wind_degree: 180, pressure_mb: 1011, precip_mm: h === 4 ? 0.8 : 0, snow_cm: 0, cloud: 45 } }) })) },
 })
 
+const pad = (n) => String(n).padStart(2, '0')
+const irimoDate = (offsetDays = 0) => {
+  const d = new Date(now + offsetDays * 24 * HOUR)
+  return `${d.getUTCFullYear()}/${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}`
+}
+
+const irimoPublicBody = () => {
+  const rows = PROVINCES.map((p, i) => ({
+    wmo_code: String(40000 + i),
+    station: p.capital,
+    local_station: p.capital,
+    local_province: p.name,
+    province: p.name,
+    lat: p.lat,
+    lon: p.lon,
+    is_center: true,
+    t: wave(i, 18, 6),
+    t_min: wave(i, 12, 4),
+    t_max: wave(i, 24, 6),
+    rrr6: i % 5 === 0 ? 1.5 : 0,
+    rrr24: i % 3 === 0 ? 4.2 : 0,
+    weather: i % 4 === 0 ? 1 : 26,
+    weather_24_fa: 'صاف',
+    data_time: now,
+    data_time_text: new Date(now).toISOString().slice(0, 19).replace('T', ' '),
+  }))
+  rows.push({ ...rows[0], wmo_code: '99999', local_province: 'نیروی هوایی', is_center: false })
+  return rows
+}
+
+const irimoForecastBody = (code) => {
+  const provinceIndex = PROVINCES.findIndex((_, i) => String(40000 + i) === code)
+  const province = PROVINCES[provinceIndex] ?? PROVINCES[0]
+  const body = { date: irimoDate(), stationno: code, lat: province.lat, lon: province.lon, bulletin_time: `${irimoDate()} 00:00:00` }
+  for (let d = 1; d <= 5; d++) {
+    body[`d${d}mintemp`] = wave(d, 8, 4)
+    body[`d${d}maxtemp`] = wave(d, 18, 5)
+    for (let slot = 1; slot <= 6; slot++) body[`d${d}dayws${slot}`] = slot === 1 ? (d % 3 === 0 ? 26 : 1) : null
+    for (let slot = 1; slot <= 6; slot++) body[`d${d}nightws${slot}`] = slot === 1 ? 2 : null
+  }
+  return body
+}
+
 globalThis.fetch = async (url, init = {}) => {
   const target = new URL(url)
   calls.push({ host: target.host, url: String(url), headers: init.headers ?? {} })
@@ -118,6 +161,11 @@ globalThis.fetch = async (url, init = {}) => {
     case 'api.pirateweather.net': return respond(pirateBody())
     case 'api.tomorrow.io': return respond(tomorrowBody())
     case 'api.weatherapi.com': return respond(weatherApiBody())
+    case 'webapp.irimo.ir': {
+      if (target.pathname.endsWith('/public.json')) return respond(irimoPublicBody())
+      if (target.pathname.endsWith('/forecast.php')) return respond([irimoForecastBody(target.searchParams.get('code'))])
+      return new Response('unexpected path', { status: 404 })
+    }
     default: return new Response('unexpected host', { status: 500 })
   }
 }
@@ -173,8 +221,10 @@ try {
   assert.equal(keyless.status, RunStatus.SKIPPED)
 
   const manifest = await buildManifest(outDir, now)
-  assert.deepEqual(manifest.sources.map((s) => s.id), ['open-meteo', 'met-no', 'openweather', 'meteoblue', 'weatherapi', 'pirate-weather', 'tomorrow-io'])
+  assert.deepEqual(manifest.sources.map((s) => s.id), ['open-meteo', 'met-no', 'openweather', 'meteoblue', 'weatherapi', 'pirate-weather', 'tomorrow-io', 'irimo'])
   assert.ok(manifest.sources.every((s) => s.available > 0 && s.attribution && s.fetchedAtMs))
+  assert.equal(manifest.sources.find((s) => s.id === 'irimo').supportsCustom, false)
+  assert.equal(manifest.sources.find((s) => s.id === 'open-meteo').supportsCustom, true)
   assert.equal(JSON.parse(await readFile(path.join(outDir, 'sources.json'), 'utf8')).defaultSource, 'openweather')
   console.log('OK', manifest.sources.map((s) => `${s.id}:${s.available}/${s.total}`).join(' '))
 } finally {

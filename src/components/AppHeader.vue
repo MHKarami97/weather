@@ -5,6 +5,7 @@ import { useWeatherStore } from '../stores/weather.js'
 import { fmtDateTime, relativeFa } from '../utils/format.js'
 import SourceSelector from './SourceSelector.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import AppNav from './AppNav.vue'
 
 const BASE = import.meta.env.BASE_URL
 const store = useWeatherStore()
@@ -58,6 +59,18 @@ function goHome() {
         />
       </div>
 
+      <router-link
+        :to="{ name: 'settings' }"
+        class="icon-btn app-header__settings"
+        title="تنظیمات"
+        aria-label="تنظیمات"
+        :class="{ 'is-active': route.name === 'settings' }"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2" />
+          <path d="M19.4 13.5a7.7 7.7 0 0 0 0-3l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0-2.6-1.5L14 2h-4l-.4 2.5A7.6 7.6 0 0 0 7 6L4.6 5l-2 3.5 2 1.5a7.7 7.7 0 0 0 0 3l-2 1.5 2 3.5L7 17a7.6 7.6 0 0 0 2.6 1.5L10 21h4l.4-2.5A7.6 7.6 0 0 0 17 17l2.4 1 2-3.5-2-1.5Z" />
+        </svg>
+      </router-link>
       <ThemeToggle />
     </div>
 
@@ -67,5 +80,12 @@ function goHome() {
     </div>
 
     <SourceSelector :now="now" />
+    <AppNav variant="desktop" />
   </header>
 </template>
+
+<style scoped>
+.app-header__settings { text-decoration: none; flex: none; }
+.app-header__settings.is-active { border-color: var(--accent); color: var(--accent); }
+.app-header__settings:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>

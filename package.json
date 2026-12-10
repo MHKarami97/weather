@@ -11,6 +11,7 @@
     "fetch-data": "node scripts/fetch-weather.mjs",
     "test:logic": "node scripts/selftest.mjs",
     "fetch-sources": "node scripts/fetch-sources.mjs",
+    "fetch-irimo": "node scripts/fetch-irimo.mjs",
     "build-manifest": "node scripts/build-manifest.mjs",
     "test:sources": "node scripts/selftest-sources.mjs",
     "test:alerts": "node scripts/selftest-alerts.mjs"

@@ -58,6 +58,12 @@ jobs:
           MET_USER_AGENT: weather-pwa/1.0 ${{ github.repository }} https://mhkarami97.ir
         run: node scripts/fetch-sources.mjs
 
+      - name: Fetch IRIMO observations and warnings
+        continue-on-error: true
+        env:
+          OUT_DIR: data-out
+        run: node scripts/fetch-irimo.mjs
+
       - name: Build sources manifest
         if: ${{ !cancelled() }}
         env:

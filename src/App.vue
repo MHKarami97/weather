@@ -5,7 +5,7 @@ import { useReminderStore } from './stores/reminder.js'
 import { useCustomLocationsStore } from './stores/customLocations.js'
 import { REFRESH_INTERVAL_MS } from './config.js'
 import AppHeader from './components/AppHeader.vue'
-import AppFooter from './components/AppFooter.vue'
+import AppNav from './components/AppNav.vue'
 import UpdateToast from './components/UpdateToast.vue'
 import TelegramSyncModal from './components/TelegramSyncModal.vue'
 
@@ -46,7 +46,7 @@ onBeforeUnmount(() => {
       <component :is="Component" />
     </transition>
   </router-view>
-  <AppFooter />
+  <AppNav variant="bottom" />
   <UpdateToast />
   <TelegramSyncModal />
 </template>

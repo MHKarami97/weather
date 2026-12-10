@@ -19,6 +19,8 @@ export class BaseProvider {
   get maxRequestsPerRun() { return Number.POSITIVE_INFINITY }
   get concurrency() { return 3 }
   get delayMs() { return 250 }
+  /** Whether this source can be queried for arbitrary coordinates (custom locations). */
+  get supportsCustom() { return true }
 
   get apiKey() {
     return this.envKey ? this.env[this.envKey]?.trim() || null : null

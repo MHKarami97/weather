@@ -35,7 +35,7 @@ async function readWindyEntry(store) {
   if (!latest?.provinces) return null
   return toEntry(
     { ...latest, id: WINDY_ID, label: `Windy (${String(latest.model ?? 'gfs').toUpperCase()})` },
-    { attribution: WINDY_ATTRIBUTION, requiresKey: true },
+    { attribution: WINDY_ATTRIBUTION, requiresKey: true, supportsCustom: true },
   )
 }
 
@@ -44,7 +44,11 @@ export async function buildManifest(outDir, nowMs = Date.now()) {
   const candidates = [await readWindyEntry(store)]
   for (const provider of createProviders({})) {
     const latest = await store.readLatest(provider.id)
-    candidates.push(latest?.provinces ? toEntry(latest, { requiresKey: Boolean(provider.envKey) }) : null)
+    candidates.push(
+      latest?.provinces
+        ? toEntry(latest, { requiresKey: Boolean(provider.envKey), supportsCustom: provider.supportsCustom })
+        : null,
+    )
   }
   const sources = candidates.filter((entry) => entry && entry.available > 0)
   const manifest = { schema: 1, generatedAt: new Date(nowMs).toISOString(), defaultSource: DEFAULT_SOURCE_ID, sources }

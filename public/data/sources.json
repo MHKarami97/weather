@@ -1,0 +1,1 @@
+{"schema":1,"generatedAt":"2026-12-10T14:40:19.353Z","defaultSource":"openweather","sources":[{"id":"irimo","label":"IRIMO (هواشناسی)","model":"observation+forecast","attribution":"سازمان هواشناسی کشور - webapp.irimo.ir","intervalMinutes":60,"fetchedAt":"2026-12-10T14:37:29.606Z","fetchedAtMs":1796913449606,"available":31,"total":31,"requiresKey":false,"supportsCustom":false}]}

@@ -36,6 +36,7 @@ const SOURCE_NAMES = {
   'pirate-weather': 'Pirate Weather',
   'tomorrow-io': 'Tomorrow Io',
   weatherapi: 'Weather Api',
+  irimo: 'سازمان هواشناسی (IRIMO)',
 }
 
 const readJson = async (file) => {

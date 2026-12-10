@@ -80,8 +80,12 @@ export const useWeatherStore = defineStore('weather', {
       const hadData = this.provinces.length > 0
       const previous = this.fetchedAtMs
       this.status = 'loading'
+
+      // Load the manifest independently so `ensureValidSource` can fall back even when the
+      // currently selected source is missing from the data branch.
+      const sourcesPromise = this.loadSources()
       try {
-        const [payload] = await Promise.all([fetchLatest(sourceId), this.loadSources()])
+        const payload = await fetchLatest(sourceId)
         if (sourceId !== this.sourceId) return // user switched source while this request was in flight
         this.applyLatest(payload)
         if (previous && previous !== this.fetchedAtMs) this.details = {} // داده‌ی جدید: جزئیات دوباره خوانده شود
@@ -92,6 +96,8 @@ export const useWeatherStore = defineStore('weather', {
       } finally {
         if (refreshingSourceId === sourceId) refreshingSourceId = null
       }
+
+      await sourcesPromise
       await this.ensureValidSource()
     },
 

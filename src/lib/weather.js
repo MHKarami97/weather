@@ -122,9 +122,12 @@ export const CONDITION_COLORS = {
   'clear-day': '#f59e0b', 'clear-night': '#6366f1', 'partly-day': '#fbbf24', 'partly-night': '#818cf8',
   cloudy: '#94a3b8', overcast: '#64748b', fog: '#9ca3af', drizzle: '#38bdf8', rain: '#3b82f6',
   'heavy-rain': '#1d4ed8', storm: '#7c3aed', snow: '#38bdf8', sleet: '#06b6d4', hot: '#ef4444',
+  dust: '#b45309', wind: '#0d9488', hail: '#0891b2',
 }
 
 export function describeCondition(r, { lat, lon, stepH = 3 } = {}) {
+  // Sources that report a phenomenon code directly (e.g. IRIMO observations) take precedence.
+  if (r.cond?.code) return r.cond
   const day = lat != null ? isDaylight(lat, lon, r.t) : true
   const perHour = (r.precip ?? 0) / Math.max(stepH, 1)
   const snowShare = r.precip > 0 ? (r.snow ?? 0) / r.precip : 0

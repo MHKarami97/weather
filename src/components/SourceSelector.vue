@@ -60,7 +60,7 @@ const options = computed(() => {
 <style scoped>
 .sources { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
 .sources__title { flex-shrink: 0; font-size: 0.75rem; color: var(--text-muted); }
-.sources__list { flex: 1; min-width: 0; padding-bottom: 4px; }
+.sources__list { flex: 1; min-width: 0; padding-bottom: 8px; }
 .sources__chip {
   display: inline-flex; flex-direction: column; align-items: flex-start; gap: 2px; flex-shrink: 0;
   min-height: 44px; padding: 6px 14px; border: 1px solid var(--border); border-radius: 12px;

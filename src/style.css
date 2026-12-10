@@ -114,32 +114,33 @@ button, input {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   -webkit-overflow-scrolling: touch;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
 }
 
-/* Themed, slim scrollbar (Chrome / Edge / Safari).
+/* Themed scrollbar (Chrome / Edge / Safari).
    Note: do NOT combine this with `scrollbar-width`, because Chrome then
-   falls back to the default OS scrollbar and ignores these rules. */
+   ignores these rules and paints the default OS bar. */
 .scroll-row::-webkit-scrollbar,
 .map-tabs__bar::-webkit-scrollbar,
 .center-strip::-webkit-scrollbar {
-  height: 5px;
+  height: 4px;
 }
 .scroll-row::-webkit-scrollbar-track,
 .map-tabs__bar::-webkit-scrollbar-track,
 .center-strip::-webkit-scrollbar-track {
   background: transparent;
+  margin-inline: 12px;
 }
 .scroll-row::-webkit-scrollbar-thumb,
 .map-tabs__bar::-webkit-scrollbar-thumb,
 .center-strip::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+  background: color-mix(in srgb, var(--text-muted) 35%, transparent);
 }
 .scroll-row::-webkit-scrollbar-thumb:hover,
 .map-tabs__bar::-webkit-scrollbar-thumb:hover,
 .center-strip::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 /* Firefox only. */

@@ -88,12 +88,15 @@
   font-size: 0.86rem;
 }
 
-/* Stat cards */
+/* Stat cards (summary block). Kept visually separated from the detail list
+   below so the "overall report" cards don't blend into the station rows. */
 .stat-grid {
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
-  margin-bottom: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
 }
 .stat {
   padding: 14px 16px;
@@ -142,6 +145,40 @@
 .page-note a:hover { text-decoration: underline; }
 
 /* ================= Rain ================= */
+.rain-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  margin-bottom: 14px;
+}
+.rain-search:focus-within { border-color: var(--accent); }
+.rain-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.86rem;
+}
+.rain-search__input:focus { outline: none; }
+.rain-search__input::placeholder { color: var(--text-muted); }
+.rain-search__clear {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+.rain-search__clear:hover { color: var(--text); border-color: var(--accent); }
+
 .rain-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; }
 .rain-row {
   display: grid;
@@ -178,7 +215,30 @@
 @media (max-width: 560px) {
   .rain-row { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; }
   .rain-row__meter { display: none; }
-  .stat-grid { grid-template-columns: 1fr; }
+}
+
+/* Two summary cards per row on phones (the third spans the row as a compact
+   strip), so the "overall report" cards stay small and clearly separated
+   from the detail rows below. */
+@media (max-width: 640px) {
+  .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+  }
+  .stat { padding: 11px 12px; }
+  .stat__label { font-size: 0.7rem; line-height: 1.6; }
+  .stat__value { font-size: 1.2rem; }
+  .stat__value small { font-size: 0.68rem; }
+  .stat__sub { font-size: 0.68rem; }
+  .stat-grid > .stat:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
 }
 
 /* Segmented controls fill the row on phones so long Persian labels never overflow. */

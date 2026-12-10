@@ -49,9 +49,10 @@ function dismiss() {
 <style scoped>
 .update-toast {
   position: fixed;
-  z-index: 60;
+  /* بالاتر از نوار پایین (۱۴۰۰) و پایین‌تر از شیت منو (۱۵۰۰) */
+  z-index: 1450;
   inset-inline: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   margin-inline: auto;
   max-width: 520px;
   display: grid;
@@ -91,6 +92,11 @@ function dismiss() {
   .update-toast { grid-template-columns: auto 1fr auto; padding: 12px 16px; }
   .update-toast__actions { grid-column: auto; display: flex; }
   .update-toast__btn { min-height: 38px; }
+}
+
+/* در دسکتاپ نوار پایین وجود ندارد. */
+@media (min-width: 900px) {
+  .update-toast { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
 }
 
 .toast-enter-active, .toast-leave-active { transition: transform 0.25s ease, opacity 0.25s ease; }

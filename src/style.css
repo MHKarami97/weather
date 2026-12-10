@@ -112,8 +112,58 @@ button, input {
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
-  scrollbar-width: thin;
+}
+
+/* Themed, slim scrollbar (Chrome / Edge / Safari).
+   Note: do NOT combine this with `scrollbar-width`, because Chrome then
+   falls back to the default OS scrollbar and ignores these rules. */
+.scroll-row::-webkit-scrollbar,
+.map-tabs__bar::-webkit-scrollbar,
+.center-strip::-webkit-scrollbar {
+  height: 5px;
+}
+.scroll-row::-webkit-scrollbar-track,
+.map-tabs__bar::-webkit-scrollbar-track,
+.center-strip::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-row::-webkit-scrollbar-thumb,
+.map-tabs__bar::-webkit-scrollbar-thumb,
+.center-strip::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-muted) 30%, transparent);
+}
+.scroll-row::-webkit-scrollbar-thumb:hover,
+.map-tabs__bar::-webkit-scrollbar-thumb:hover,
+.center-strip::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-muted) 55%, transparent);
+}
+
+/* Firefox only. */
+@supports (-moz-appearance: none) {
+  .scroll-row,
+  .map-tabs__bar,
+  .center-strip {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--text-muted) 30%, transparent) transparent;
+  }
+}
+
+/* Touch devices scroll by swipe, so the bar itself is just visual noise. */
+@media (hover: none) {
+  .scroll-row,
+  .map-tabs__bar,
+  .center-strip {
+    scrollbar-width: none;
+  }
+  .scroll-row::-webkit-scrollbar,
+  .map-tabs__bar::-webkit-scrollbar,
+  .center-strip::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* Header */

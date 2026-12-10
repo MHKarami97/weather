@@ -9,3 +9,4 @@ dist-ssr
 *.log
 data-out
 /public/data/
+dev-frame.html

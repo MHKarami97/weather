@@ -30,7 +30,6 @@ const RAIN_SNOW_CODES = new Set(['storm', 'heavy-rain', 'rain', 'snow', 'sleet']
 const SOURCE_NAMES = {
   windy: 'Windy',
   'met-no': 'Yr no (MET Norway)',
-  meteoblue: 'Meteoblue',
   'open-meteo': 'Open Meteo',
   openweather: 'Open Weather',
   'pirate-weather': 'Pirate Weather',

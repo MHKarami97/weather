@@ -30,6 +30,7 @@ export class SourceRunner {
     const outcomes = await this.#fetchBatch(selected, nowMs)
     const fresh = new Map()
     const failed = new Set()
+    let firstError = null
 
     for (const [index, province] of selected.entries()) {
       const outcome = outcomes[index]
@@ -38,12 +39,14 @@ export class SourceRunner {
         fresh.set(province.id, this.#buildDocument(province, outcome.value, nowMs))
       } catch (error) {
         failed.add(province.id)
+        firstError ??= error.message
         this.log.warn(`[${provider.id}] ${province.id}: ${error.message}`)
       }
     }
 
     if (fresh.size === 0) {
-      return { id: provider.id, status: RunStatus.FAILED, reason: 'no province could be fetched' }
+      const reason = firstError ? `no province could be fetched: ${firstError}` : 'no province could be fetched'
+      return { id: provider.id, status: RunStatus.FAILED, reason }
     }
 
     const entries = []

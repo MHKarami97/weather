@@ -35,6 +35,7 @@ jobs:
             git fetch --depth=1 origin data
             git archive FETCH_HEAD | tar -x -C data-out
           fi
+          rm -rf data-out/sources/meteoblue
 
       - name: Fetch weather from Windy
         continue-on-error: true
@@ -51,7 +52,6 @@ jobs:
         env:
           OUT_DIR: data-out
           OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
-          METEOBLUE_API_KEY: ${{ secrets.METEOBLUE_API_KEY }}
           WEATHERAPI_KEY: ${{ secrets.WEATHERAPI_KEY }}
           PIRATE_WEATHER_API_KEY: ${{ secrets.PIRATE_WEATHER_API_KEY }}
           TOMORROW_API_KEY: ${{ secrets.TOMORROW_API_KEY }}
